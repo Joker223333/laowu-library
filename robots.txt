@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joker223333.github.io/laowu-library/sitemap.xml
