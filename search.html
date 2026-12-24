@@ -1034,9 +1034,13 @@ button.footer-pill {
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: rgba(7, 12, 22, .65);
-  backdrop-filter: blur(5px);
+  background: rgba(5, 9, 16, .80);
 }
+
+/* 弹窗打开时冻结背景的高开销动效，避免卡顿 */
+body.modal-open .gp-root { display: none; }
+body.modal-open .home-hero-panel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.modal-open .home-slide { transition: none; }
 
 .modal-backdrop.is-open { display: flex; }
 
@@ -1045,6 +1049,7 @@ button.footer-pill {
   width: min(440px, 100%);
   max-height: calc(100vh - 44px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--panel);
   color: var(--text);
   border: 1px solid var(--line);
@@ -2693,7 +2698,7 @@ html { scroll-padding-top: 112px; }
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.RESOURCE_SITE_CONFIG = {"defaultQuarkUrl": "", "feedbackEmail": "827588540@qq.com", "assetBase": "assets/"};</script>
+<script>window.RESOURCE_SITE_CONFIG = {"defaultQuarkUrl": "", "feedbackEmail": "2268523203@qq.com", "assetBase": "assets/"};</script>
 <script>
 (function () {
   'use strict';
@@ -2879,7 +2884,7 @@ html { scroll-padding-top: 112px; }
       }
       setFeedbackStatus('');
       openModal(feedbackModal);
-      if (feedbackMessage) feedbackMessage.focus();
+      if (feedbackMessage) feedbackMessage.focus({ preventScroll: true });
     });
   });
 
@@ -2981,6 +2986,7 @@ html { scroll-padding-top: 112px; }
   function start() {
     if (timer) window.clearInterval(timer);
     timer = window.setInterval(function () {
+      if (document.body.classList.contains('modal-open')) return;
       show(current + 1);
     }, interval);
   }
